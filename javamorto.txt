@@ -1,0 +1,129 @@
+
+  <style>
+    .trilhas-carousel-3d-wrapper {
+      position: relative;
+      perspective: 1200px; /* Aumentando a perspectiva para dar mais profundidade */
+      width: 100%;
+      height: 500px;
+      margin: 60px 0;
+      overflow: hidden;
+    }
+
+    .trilhas-carousel-3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1s ease-in-out;
+    }
+
+    .trilhas-carousel-3d .trilha-card {
+      position: absolute;
+      width: 300px;
+      height: 100%;
+      top: 0;
+      left: 50%;
+      margin-left: -150px;
+      transform-origin: center center -350px; /* Reduzindo a profundidade das cartas */
+      background: var(--branco);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--sombra);
+    }
+
+    .carousel3d-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: var(--verde-escuro);
+      color: white;
+      border: none;
+      font-size: 2rem;
+      padding: 10px 15px;
+      cursor: pointer;
+      z-index: 2;
+      transition: background 0.3s ease;
+    }
+
+    .carousel3d-btn.left {
+      left: 10px;
+    }
+
+    .carousel3d-btn.right {
+      right: 10px;
+    }
+
+    .carousel3d-btn:hover {
+      background-color: var(--verde-claro);
+    }
+  </style>
+  
+  
+  
+  
+  
+  
+  
+  
+  <script>
+    let currentAngle = 0;
+    const carousel = document.getElementById('carousel3D');
+    const cards = carousel.querySelectorAll('.trilha-card');
+    const angleStep = 360 / cards.length;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      cards.forEach((card, index) => {
+        const angle = angleStep * index;
+        card.style.transform = `rotateY(${angle}deg) translateZ(4px)`; /* Ajustando a profundidade para 400px */
+      });
+    });
+
+    function rotateCarousel(direction) {
+      currentAngle += angleStep * direction;
+      if (currentAngle >= 360) currentAngle = 0;
+      if (currentAngle < 0) currentAngle = 360 - angleStep;
+      carousel.style.transform = `translateZ(-400px) rotateY(${currentAngle}deg)`; /* Ajuste na profundidade da rotação */
+    }
+
+    function toggleDetalhes(id) {
+      const detalhes = document.getElementById(id);
+      detalhes.classList.toggle('detalhes-ativo');
+    }
+  </script>/*
+
+
+  *********************************************************************************************
+  css
+  .trilhas-carousel-3d-wrapper {
+  position: relative;
+  perspective: 1200px;
+  width: 100%;
+  height: 100vh; /* ocupa toda a altura da tela */
+  display: flex;
+  justify-content: center; /* centraliza no eixo X */
+  align-items: center;     /* centraliza no eixo Y */
+  overflow: hidden;
+}
+
+.trilhas-carousel-3d {
+  width: 100%;
+  height: 500px; /* altura fixa do carrossel */
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1s ease-in-out;
+}
+
+.trilhas-carousel-3d .trilha-card {
+  position: absolute;
+  width: 300px;
+  height: 400px;
+  top: 50%;
+  left: 50%;
+  margin-left: -150px; /* metade da largura */
+  margin-top: -200px;  /* metade da altura */
+  transform-origin: center center -500px; /* 🔹 mais afastado e centralizado */
+  background: var(--branco);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
